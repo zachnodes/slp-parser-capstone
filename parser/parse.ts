@@ -2,11 +2,6 @@ import path from 'path';
 import fs from 'fs';
 import { SlippiGame } from '@slippi/slippi-js/node';
 
-const filePath = path.join(__dirname, 'test-replays', 'Game_20260701T025227.slp');
-const gamer = new SlippiGame(filePath)
-const settings = gamer.getSettings()
-
-console.log(gamer.getFrames()[0].players)
 export type TrimmedPlayer = {
   x: number;
   y: number;
