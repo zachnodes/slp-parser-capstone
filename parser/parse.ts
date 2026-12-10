@@ -19,9 +19,23 @@ export type TrimmedFrame = {
   players: TrimmedPlayer[];
 };
 
-export const getTrimmedFrames = (filePath: string ): TrimmedFrame[] => {
-  
-  const game = new SlippiGame(filePath);
+export const getGameSettings = (game: SlippiGame) => {
+  const settings = game.getSettings();
+  if (!settings) {
+    throw new Error('Couldnt read settings');
+  }
+  return settings;
+};
+
+export const getGameStats = (game: SlippiGame) => {
+  const stats = game.getStats()?.overall;
+  if (!stats) {
+    throw new Error('Couldnt read stats');
+  }
+  return stats;
+};
+
+export const getTrimmedFrames = (game: SlippiGame): TrimmedFrame[] => {
   const frames = game.getFrames();
   const settings = game.getSettings();
   if (!settings) {

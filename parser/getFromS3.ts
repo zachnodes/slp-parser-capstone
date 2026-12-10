@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { fromIni } from '@aws-sdk/credential-providers';
 import { createWriteStream } from 'fs';
 import { pipeline } from 'stream/promises';
@@ -13,6 +13,22 @@ const s3Client = new S3Client({
 });
 
 const BUCKET_NAME = process.env.REPLAY_BUCKET_NAME;
+
+export async function streamReplayToS3(
+    s3Key: string,
+    settings: object,
+    stats: object,
+    frames: object[],
+): Promise<void> {
+    const command = new PutObjectCommand({
+        Bucket: BUCKET_NAME,
+        Key: s3Key,
+        Body: JSON.stringify({ settings, stats, frames }),
+        ContentType: 'application/json',
+    });
+
+    await s3Client.send(command);
+}
 
 export const downloadReplayFromS3 = async (s3Key: string): Promise<string> => {
   const command = new GetObjectCommand({

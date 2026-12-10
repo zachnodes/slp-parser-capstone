@@ -1,5 +1,6 @@
 import { getTrimmedFrames, TrimmedFrame, TrimmedPlayer } from "./parse";
 import { animationNameByActionId } from "./viewer/src/animations/actions";
+import { SlippiGame } from '@slippi/slippi-js/node';
 
 import { captainFalcon } from "./viewer/src/characters/captainFalcon";
 import { donkeyKong } from "./viewer/src/characters/donkeyKong";
@@ -27,7 +28,6 @@ import { doctorMario } from "./viewer/src/characters/doctorMario";
 import { roy } from "./viewer/src/characters/roy";
 import { pichu } from "./viewer/src/characters/pichu";
 import { ganondorf } from "./viewer/src/characters/ganondorf";
-
 
 import path from 'path';
 import AdmZip from "adm-zip";
@@ -123,7 +123,7 @@ const loadAnimations = (zip: AdmZip): Record<string, string[]> => {
     return animations;
 }
 
-function resolveAnimationName(
+export function resolveAnimationName(
   animationMap: Map<string, string>,
   specialsMap: Map<number, string>,
   actionStateId: number,
@@ -140,7 +140,7 @@ function resolveAnimationName(
   return mapped;
 }
 
-function getPathString(
+export function getPathString(
   animations: Record<string, string[]>,
   animationName: string | null,
   actionStateCounter: number
@@ -157,8 +157,8 @@ function getPathString(
 }
 
 
-export const processGame = (filePath: string): ResolvedFrame[] => {
-  const trimmedFrames: TrimmedFrame[] = getTrimmedFrames(filePath);
+export const processGame = (game: SlippiGame): ResolvedFrame[] => {
+  const trimmedFrames: TrimmedFrame[] = getTrimmedFrames(game);
 
   const p1: number = trimmedFrames[0].players[0]!.characterId;
   const p2: number = trimmedFrames[0].players[1]!.characterId;
